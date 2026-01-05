@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priyuu's Birthday Countdown</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fff5f7;
+            background-image: linear-gradient(to bottom right, #fff5f7, #ffeef2);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+        
+        h1 {
+            color: #e91e63;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: #ff4081;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+        
+        .heart {
+            color: #ff4081;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .birthday-girl {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff80ab, #e91e63);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 8px solid white;
+            box-shadow: 0 10px 20px rgba(233, 30, 99, 0.2);
+        }
+        
+        .avatar i {
+            font-size: 5rem;
+            color: white;
+        }
+        
+        .name {
+            font-size: 2.8rem;
+            color: #c2185b;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .title {
+            font-size: 1.3rem;
+            color: #ff4081;
+            margin-top: 5px;
+            text-align: center;
+        }
+        
+        .countdown-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.15);
+            margin-bottom: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .countdown-title {
+            text-align: center;
+            color: #e91e63;
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .countdown-item {
+            background: linear-gradient(135deg, #f8bbd9, #f48fb1);
+            border-radius: 15px;
+            padding: 25px 15px;
+            min-width: 150px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(244, 143, 177, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .countdown-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .countdown-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #c2185b;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 1.2rem;
+            color: #880e4f;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        .birthday-date {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #e91e63;
+            margin-top: 30px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .message-section {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.15);
+            margin-bottom: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .message-title {
+            color: #e91e63;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #555;
+            text-align: center;
+            padding: 0 10px;
+        }
+        
+        .message i {
+            color: #ff4081;
+            margin: 0 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #e91e63;
+            font-size: 1.2rem;
+            border-top: 2px dashed #f8bbd9;
+            margin-top: 20px;
+        }
+        
+        .hacker-signature {
+            font-family: 'Courier New', monospace;
+            color: #c2185b;
+            font-weight: bold;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+        
+        .hearts-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .floating-heart {
+            font-size: 2rem;
+            color: #ff4081;
+            animation: float 3s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .name {
+                font-size: 2.2rem;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 20px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2.8rem;
+            }
+            
+            .countdown-label {
+                font-size: 1rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px 5px;
+            }
+            
+            .countdown-value {
+                font-size: 2rem;
+            }
+            
+            .birthday-date {
+                font-size: 1.4rem;
+            }
+        }
+        
+        /* Delay animations for floating hearts */
+        .floating-heart:nth-child(1) { animation-delay: 0s; }
+        .floating-heart:nth-child(2) { animation-delay: 0.5s; }
+        .floating-heart:nth-child(3) { animation-delay: 1s; }
+        .floating-heart:nth-child(4) { animation-delay: 1.5s; }
+        .floating-heart:nth-child(5) { animation-delay: 2s; }
+        .floating-heart:nth-child(6) { animation-delay: 2.5s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-birthday-cake heart"></i> Birthday Countdown <i class="fas fa-birthday-cake heart"></i></h1>
+            <div class="subtitle">Celebrating the most special person in my life</div>
+            
+            <div class="hearts-container">
+                <div class="floating-heart"><i class="fas fa-heart"></i></div>
+                <div class="floating-heart"><i class="fas fa-heart"></i></div>
+                <div class="floating-heart"><i class="fas fa-heart"></i></div>
+                <div class="floating-heart"><i class="fas fa-heart"></i></div>
+                <div class="floating-heart"><i class="fas fa-heart"></i></div>
+                <div class="floating-heart"><i class="fas fa-heart"></i></div>
+            </div>
+        </header>
+        
+        <main>
+            <section class="birthday-girl">
+                <div class="avatar">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="name">Priyuu</div>
+                <div class="title">My Best Friend & My Jaan</div>
+            </section>
+            
+            <section class="countdown-container">
+                <h2 class="countdown-title">Countdown to the Big Day!</h2>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="days">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="hours">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="minutes">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="seconds">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+                
+                <div class="birthday-date">
+                    <i class="fas fa-calendar-alt"></i> Birthday: 8th January
+                </div>
+            </section>
+            
+            <section class="message-section">
+                <h2 class="message-title">A Special Message</h2>
+                <div class="message">
+                    <p><i class="fas fa-heart"></i> To my dearest Priyuu, <i class="fas fa-heart"></i></p>
+                    <p>Every moment with you is a treasure, and I can't wait to celebrate your special day!</p>
+                    <p>You are not just my best friend, you are my jaan - my everything.</p>
+                    <p>This countdown is ticking away the moments until we can celebrate you!</p>
+                    <p>Wishing you the most amazing birthday filled with love, laughter, and joy.</p>
+                    <p>You deserve all the happiness in the world!</p>
+                    <p>"May Allah Guide You to what is best for your heart, your future, and your akhirah."</p>
+
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Made with <i class="fas fa-heart heart" style="font-size: 1.2rem;"></i> by <span class="hacker-signature">HACKER</span></p>
+            <p style="margin-top: 10px; font-size: 1rem;">A special creation for a special person</p>
+        </footer>
+    </div>
+
+    <script>
+        // Set the birthday date (8th January)
+        function getNextBirthday() {
+            const today = new Date();
+            const currentYear = today.getFullYear();
+            
+            // Birthday is on 8th January
+            let birthday = new Date(currentYear, 0, 8); // January is month 0
+            
+            // If the birthday has already passed this year, set it for next year
+            if (today > birthday) {
+                birthday.setFullYear(currentYear + 1);
+            }
+            
+            return birthday;
+        }
+        
+        // Update countdown every second
+        function updateCountdown() {
+            const birthday = getNextBirthday();
+            const now = new Date();
+            const timeDiff = birthday - now;
+            
+            // Calculate days, hours, minutes, seconds
+            const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+            
+            // Update the display
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            // If birthday is today
+            if (days === 0 && hours === 0 && minutes === 0 && seconds === 0) {
+                document.querySelector('.countdown-title').textContent = "🎉 Happy Birthday Priyuu! 🎉";
+            }
+        }
+        
+        // Initial call to set countdown
+        updateCountdown();
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        
+        // Add some interactive effects
+        document.querySelectorAll('.countdown-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.background = 'linear-gradient(135deg, #f48fb1, #e91e63)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.background = 'linear-gradient(135deg, #f8bbd9, #f48fb1)';
+            });
+        });
+        
+        // Add a fun effect when clicking on the avatar
+        document.querySelector('.avatar').addEventListener('click', function() {
+            this.style.transform = 'scale(1.1)';
+            this.style.boxShadow = '0 15px 30px rgba(233, 30, 99, 0.4)';
+            
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = '0 10px 20px rgba(233, 30, 99, 0.2)';
+            }, 300);
+            
+            // Create floating hearts
+            for (let i = 0; i < 10; i++) {
+                createFloatingHeart();
+            }
+        });
+        
+        // Function to create floating hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            heart.style.position = 'fixed';
+            heart.style.color = '#ff4081';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.opacity = '0.8';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '9999';
+            
+            document.body.appendChild(heart);
+            
+            // Animate heart
+            const animation = heart.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 0.8 },
+                { transform: `translateY(-${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+            });
+            
+            // Remove heart after animation
+            animation.onfinish = () => {
+                heart.remove();
+            };
+        }
+    </script>
+</body>
+</html>
